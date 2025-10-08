@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Systems, APIs, Mobile & Web Developer</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-color: #000080;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><rect fill="%23000080" width="20" height="20"/><circle fill="%23ffffff" cx="2" cy="2" r="1" opacity="0.3"/></svg>');
+            color: #00FF00;
+            font-family: "Comic Sans MS", "Arial", sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #C0C0C0;
+            border: 5px ridge #808080;
+            padding: 0;
+        }
+        
+        .header {
+            background: linear-gradient(to right, #000080, #0000FF, #000080);
+            color: #FFFF00;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 5px groove #808080;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 36px;
+            text-shadow: 2px 2px #FF00FF;
+            animation: blink 1.5s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0.8; }
+        }
+        
+        .badge {
+            display: inline-block;
+            background-color: #FF0000;
+            color: #FFFFFF;
+            padding: 3px 8px;
+            border: 2px solid #FFFF00;
+            font-size: 11px;
+            font-weight: bold;
+            margin: 0 3px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .marquee {
+            background-color: #FFFF00;
+            color: #FF0000;
+            padding: 10px;
+            font-weight: bold;
+            border: 2px solid #000;
+            text-align: center;
+        }
+        
+        .nav {
+            background-color: #008080;
+            padding: 10px;
+            text-align: center;
+            border-bottom: 3px solid #000;
+        }
+        
+        .nav a {
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 5px 15px;
+            background-color: #0000FF;
+            border: 2px outset #FFFFFF;
+            margin: 0 5px;
+            display: inline-block;
+            font-weight: bold;
+            font-size: 13px;
+        }
+        
+        .nav a:hover {
+            background-color: #FF00FF;
+            border: 2px inset #FFFFFF;
+        }
+        
+        /* Classic 2002 link colors */
+        a:link { color: #0000EE; text-decoration: underline; }
+        a:visited { color: #551A8B; }
+        a:hover { color: #FF0000; }
+        a:active { color: #AA0000; }
+        
+        .content {
+            padding: 20px;
+            background-color: #FFFFFF;
+            color: #000000;
+        }
+        
+        .section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 3px double #0000FF;
+            background-color: #FFFFCC;
+        }
+        
+        .section h2 {
+            color: #FF0000;
+            font-size: 24px;
+            margin-top: 0;
+            text-decoration: underline;
+        }
+        
+        .counter {
+            text-align: center;
+            padding: 10px;
+            background-color: #000000;
+            color: #00FF00;
+            font-family: "Courier New", monospace;
+            border: 2px solid #00FF00;
+            display: inline-block;
+            margin: 10px 0;
+        }
+        
+        .footer {
+            background-color: #000000;
+            color: #00FF00;
+            padding: 15px;
+            text-align: center;
+            border-top: 5px groove #808080;
+            font-size: 12px;
+        }
+        
+        .gif-icon {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(45deg, #FF0000, #FFFF00, #00FF00, #00FFFF);
+            animation: spin 2s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .tech-box {
+            background-color: #E0E0E0;
+            border: 2px solid #000;
+            padding: 10px;
+            margin: 10px 0;
+            display: inline-block;
+            min-width: 120px;
+            text-align: center;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        td {
+            padding: 10px;
+            border: 1px solid #000;
+            vertical-align: top;
+        }
+        
+        .skill-bar {
+            background-color: #CCCCCC;
+            border: 1px solid #000;
+            height: 20px;
+            position: relative;
+        }
+        
+        .skill-fill {
+            background: linear-gradient(to right, #00FF00, #008000);
+            height: 100%;
+            animation: fill 2s ease-in-out;
+        }
+        
+        @keyframes fill {
+            from { width: 0; }
+        }
+        
+        .project-card {
+            background-color: #FFFFFF;
+            border: 3px ridge #808080;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        
+        .hot {
+            color: #FF0000;
+            font-weight: bold;
+            animation: blink 1s infinite;
+        }
+        
+        .under-construction {
+            background: repeating-linear-gradient(45deg, #FFD700, #FFD700 10px, #000000 10px, #000000 20px);
+            color: #000;
+            border: 5px double #000;
+            text-align: center;
+            padding: 12px;
+            margin: 20px 0;
+        }
+        
+        .button-wall img {
+            width: 88px;
+            height: 31px;
+            image-rendering: pixelated;
+            margin: 2px;
+            border: 1px solid #000;
+            vertical-align: middle;
+        }
+        
+        .new-tag {
+            background-color: #FF0000;
+            color: #FFFF00;
+            padding: 2px 6px;
+            font-size: 10px;
+            font-weight: bold;
+            border: 1px solid #000;
+        }
+        
+        /* Retro button for CTAs */
+        .btn {
+            display: inline-block;
+            padding: 8px 14px;
+            color: #FFFFFF;
+            background: linear-gradient(to bottom, #0000FF, #000080);
+            border: 2px outset #FFFFFF;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+        .btn:hover { background: linear-gradient(to bottom, #FF00FF, #800080); border: 2px inset #FFFFFF; }
+        .btn-secondary { background: linear-gradient(to bottom, #008000, #004d00); }
+        
+        /* Respect reduced motion while keeping retro vibe */
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>~*~ Systems, APIs, Mobile & Web ~*~</h1>
+            <p style="margin: 10px 0; font-size: 14px;">
+                <span class="badge">SYSTEMS & APIs</span>
+                <span class="badge">MOBILE & WEB</span>
+                <span class="badge">NETWORKING & ARCH</span>
+            </p>
+            <p style="font-size: 12px; margin: 5px 0;">
+                ⚡ Building reliable software & infrastructure since 2015 ⚡
+            </p>
+        </div>
+        
+        <div class="marquee">
+            ★ Systems • APIs • Mobile Apps • Websites • Networking & Architecture ★
+        </div>
+        
+        <div class="nav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="expertise.html">Expertise</a>
+            <a href="systems.html">Systems</a>
+            <a href="projects.html">Projects</a>
+            <a href="services.html">Services</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        
+        <div class="content">
+            <div style="text-align: center; margin-bottom: 10px;">
+                <a class="btn" href="contact.html">REQUEST A QUOTE</a>
+            </div>
+            
+            <div class="section" id="about">
+                <h2><span class="gif-icon"></span> About Me <span class="gif-icon"></span></h2>
+                <table>
+                    <tr>
+                        <td width="35%" style="background-color: #E0E0E0; text-align: center;">
+                            <div style="width: 180px; height: 180px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin: 0 auto; border: 3px solid #000; display: flex; align-items: center; justify-content: center; color: white; font-size: 64px;">
+                                💻
+                            </div>
+                            <p><b>Status:</b> <span style="color: #00FF00;">● ONLINE</span></p>
+                            <p style="font-size: 11px;">Currently coding...</p>
+                        </td>
+                        <td>
+                            <p><b>Role:</b> Systems & API Developer</p>
+                            <p><b>Focus:</b> Backend systems, APIs, mobile apps, websites</p>
+                            <p><b>Also into:</b> Networking, systems architecture, home labbing</p>
+                            <p><b>Experience:</b> 8+ Years</p>
+                            <p><b>Tooling:</b> Python/Node, Flutter/React Native, Linux</p>
+                            <hr style="border: 1px dashed #000;">
+                            <p>👋 I design and build reliable backend systems, APIs, mobile apps, and websites—plus the networking and infrastructure that keep them fast and secure.</p>
+                            <p>💡 <b>Fun Fact:</b> I love homelab experiments for testing new architectures.</p>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="section" id="expertise">
+                <h2>⚡ Technical Expertise ⚡</h2>
+
+                <p><b>Backend Systems & APIs:</b></p>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 95%"></div>
+                </div>
+                
+                <p><b>Mobile Development (iOS/Android):</b></p>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 90%"></div>
+                </div>
+                
+                <p><b>Web Apps & Frontend:</b></p>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 88%"></div>
+                </div>
+                
+                <p><b>Networking & Linux:</b></p>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 85%"></div>
+                </div>
+                
+                <p><b>System Architecture & Design:</b></p>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 92%"></div>
+                </div>
+
+                <p style="margin-top: 20px;"><b>Technology Stack:</b></p>
+                <div style="text-align: center;">
+                    <div class="tech-box">Python</div>
+                    <div class="tech-box">JavaScript</div>
+                    <div class="tech-box">XML</div>
+                    <div class="tech-box">React Native</div>
+                    <div class="tech-box">Flutter</div>
+                    <div class="tech-box">PostgreSQL</div>
+                    <div class="tech-box">Linux</div>
+                    <div class="tech-box">Docker</div>
+                    <div class="tech-box">Git</div>
+                </div>
+            </div>
+            
+            <div class="section" id="systems">
+                <h2>🖥️ What I Build 🖥️</h2>
+                <table style="background-color: #FFFFFF;">
+                    <tr>
+                        <td style="background-color: #CCFFCC;">
+                            <b>🔌 APIs & Microservices</b>
+                            <ul style="margin: 5px 0;">
+                                <li>REST/GraphQL design & implementation</li>
+                                <li>Systems integration & data sync</li>
+                                <li>Auth, rate limiting, monitoring</li>
+                                <li>PostgreSQL optimization</li>
+                            </ul>
+                        </td>
+                        <td style="background-color: #CCCCFF;">
+                            <b>📱 Mobile Applications</b>
+                            <ul style="margin: 5px 0;">
+                                <li>Cross-platform (Flutter / React Native)</li>
+                                <li>Offline-first & real-time sync</li>
+                                <li>Payments, auth, notifications</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="background-color: #FFFFCC;">
+                            <b>🌐 Websites & Web Apps</b>
+                            <ul style="margin: 5px 0;">
+                                <li>Responsive sites & dashboards</li>
+                                <li>Static/SSR builds & CI/CD</li>
+                                <li>Accessibility & performance</li>
+                            </ul>
+                        </td>
+                        <td style="background-color: #FFCCCC;">
+                            <b>🛰️ Networking & Infrastructure</b>
+                            <ul style="margin: 5px 0;">
+                                <li>Linux servers, containers, homelab</li>
+                                <li>Reverse proxies, TLS, monitoring</li>
+                                <li>Cloud & on-prem architecture</li>
+                            </ul>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="section" id="projects">
+                <h2>🚀 Selected Work 🚀</h2>
+                
+                <div class="project-card">
+                    <p><b>🔌 Logistics API Platform</b> <span class="new-tag">NEW!</span></p>
+                    <p><b>Problem:</b> Disconnected systems across warehouses caused delays.</p>
+                    <p><b>Solution:</b> Designed REST/GraphQL APIs, auth, rate limiting, and monitoring; built real-time sync workers.</p>
+                    <p><b>Result:</b> 35% faster order processing; reduced integration incidents.</p>
+                    <p style="font-size: 11px;"><b>Tech:</b> Python, FastAPI, PostgreSQL, Redis, Docker</p>
+                </div>
+                
+                <div class="project-card">
+                    <p><b>📱 Field Service Mobile App</b></p>
+                    <p><b>Problem:</b> Paper-based job tracking.</p>
+                    <p><b>Solution:</b> Cross-platform app with offline-first sync, push notifications, and background uploads.</p>
+                    <p><b>Result:</b> 2x faster job completion; fewer missed updates.</p>
+                    <p style="font-size: 11px;"><b>Tech:</b> Flutter, SQLite, Firebase</p>
+                </div>
+                
+                <div class="project-card">
+                    <p><b>🌐 Analytics Dashboard</b></p>
+                    <p><b>Problem:</b> Fragmented data and slow reports.</p>
+                    <p><b>Solution:</b> Built a performant web dashboard with server-side rendering and caching.</p>
+                    <p><b>Result:</b> Reports load in < 1s; improved team visibility.</p>
+                    <p style="font-size: 11px;"><b>Tech:</b> Node.js, PostgreSQL, Chart.js</p>
+                </div>
+                
+                <p style="text-align: center; margin-top: 20px; font-weight: bold; color: #0000FF;">
+                    ✨ 50+ Projects Delivered ✨ Systems • APIs • Mobile • Web ✨
+                </p>
+            </div>
+            
+            <div class="section" id="services">
+                <h2>💼 Services 💼</h2>
+                <table style="background-color: #E0FFE0;">
+                    <tr>
+                        <td>
+                            <h3 style="margin-top: 0; color: #008000;">🔧 Backend & APIs</h3>
+                            <ul>
+                                <li>API design (REST/GraphQL) & documentation</li>
+                                <li>Microservices & event-driven systems</li>
+                                <li>Database design & performance</li>
+                                <li>Integration & automation</li>
+                            </ul>
+                            <a class="btn" href="contact.html">REQUEST A QUOTE</a>
+                        </td>
+                        <td>
+                            <h3 style="margin-top: 0; color: #000080;">📱 Mobile Development</h3>
+                            <ul>
+                                <li>iOS & Android Apps</li>
+                                <li>Cross-platform (Flutter / React Native)</li>
+                                <li>App Store deployment</li>
+                                <li>Maintenance & updates</li>
+                            </ul>
+                            <a class="btn" href="contact.html">REQUEST A QUOTE</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="background-color: #FFE0E0;">
+                            <h3 style="margin-top: 0; color: #800000;">🛰️ Networking & Architecture</h3>
+                            <ul>
+                                <li>Linux servers, containers, reverse proxies</li>
+                                <li>System architecture & security</li>
+                                <li>Monitoring & reliability</li>
+                                <li>Technical consulting</li>
+                            </ul>
+                            <a class="btn" href="contact.html">REQUEST A QUOTE</a>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="section" id="contact">
+                <h2>📧 Let's Work Together! 📧</h2>
+                <table>
+                    <tr>
+                        <td style="background-color: #CCFFFF;">
+                            <p><b>💌 Email:</b> <a href="mailto:dev@systems.expert" style="color: #0000FF;">dev@systems.expert</a></p>
+                            <p><b>📞 Phone:</b> +1 (555) SYSTEMS</p>
+                            <p><b>💬 Telegram:</b> @systemsdev</p>
+                            <p><b>🐙 GitHub:</b> github.com/systemsdev</p>
+                        </td>
+                        <td style="background-color: #FFFFCC;">
+                            <p><b>🕐 Response Time:</b> Within 24 hours</p>
+                            <p><b>🌍 Timezone:</b> UTC+0</p>
+                            <p><b>📅 Availability:</b> Open for Projects</p>
+                            <p style="margin-top: 10px;"><a class="btn" href="contact.html">REQUEST A QUOTE</a></p>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div style="background-color: #000080; color: #FFFFFF; padding: 15px; text-align: center; margin-top: 20px; border: 3px solid #FFFF00;">
+                <p style="font-size: 20px; margin: 0;"><b>⭐ CURRENTLY ACCEPTING NEW PROJECTS ⭐</b></p>
+                <p style="margin: 10px 0; font-size: 14px;">Systems • APIs • Mobile • Web • Networking</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2015-2025 Systems, APIs, Mobile & Web. All Rights Reserved.</p>
+            <p>Powered by: Coffee ☕ | Linux 🐧 | Python 🐍 | Networking 🌐</p>
+            <p>
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='31'%3E%3Crect fill='%233776AB' width='88' height='31'/%3E%3Ctext x='44' y='20' text-anchor='middle' fill='white' font-family='Arial' font-size='12' font-weight='bold'%3EPYTHON%3C/text%3E%3C/svg%3E" alt="Python" style="vertical-align: middle;">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='31'%3E%3Crect fill='%2361DAFB' width='88' height='31'/%3E%3Ctext x='44' y='20' text-anchor='middle' fill='%23000' font-family='Arial' font-size='11' font-weight='bold'%3EMOBILE%3C/text%3E%3C/svg%3E" alt="Mobile" style="vertical-align: middle;">
+            </p>
+            <p style="font-size: 10px; color: #00FF00;">
+                Site optimized for all browsers | Last updated: Oct 8, 2025
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        // Retro console greeting
+        console.log('%cSystems • APIs • Mobile • Web • Networking', 'color: #00FF00; font-size: 16px; font-weight: bold;');
+    </script>
+</body>
+</html>
